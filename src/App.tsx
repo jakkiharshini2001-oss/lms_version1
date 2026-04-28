@@ -15,9 +15,9 @@ import Login from "./pages/Login.tsx";
 import Signup from "./pages/Signup.tsx";
 import FacultyLogin from "./pages/FacultyLogin.tsx";
 import FacultySignup from "./pages/FacultySignup.tsx";
-import { DashboardLayout } from "./components/DashboardLayout.tsx";
-import DashboardRouter from "./pages/DashboardRouter.tsx";
-import DashboardCourses from "./pages/DashboardCourses.tsx";
+import { DashboardLayout } from "./components/DashboardLayout";
+import DashboardRouter from "./pages/DashboardRouter";
+import DashboardCourses from "./pages/DashboardCourses";
 import DashboardPlaceholder from "./pages/DashboardPlaceholder.tsx";
 import UploadCourse from "./pages/UploadCourse.tsx";
 import AdminUsers from "./pages/admin/AdminUsers.tsx";
@@ -73,7 +73,7 @@ const App = () => (
               <Route path="/courses" element={<Courses />} />
               <Route path="/courses/:id" element={<CourseDetail />} />
               <Route path="/learn/:id" element={<RequireAuth><Learn /></RequireAuth>} />
-              
+
               <Route path="/login" element={<Login />} />
               <Route path="/login/faculty" element={<FacultyLogin />} />
               <Route path="/signup" element={<Signup />} />

@@ -1,19 +1,32 @@
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { NavLink, Link, Outlet, useNavigate } from "react-router-dom";
 import {
+
   LayoutDashboard,
   BookOpen,
-  Home,
-  LogIn,
-  LogOut,
-  Phone,
-  Mail,
-  MapPin,
-  User,
-  Settings,
+  Heart,
+  Star,
   HelpCircle,
+  ShoppingBag,
+  Bell,
+  Settings,
+  LogOut,
+  Search,
+  Upload,
+  ChevronDown,
+  Users,
+  ShieldCheck,
+  CreditCard,
+  Tags,
+  GitBranch,
+  Award,
+  UsersRound,
+  BarChart3,
+  Package,
+  Layers,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,297 +36,226 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/context/AuthContext";
-import ouLogo from "@/assets/ou-logo.png";
+import ouLogo from "@/assets/Eng_college_log 1 (2).png";
 
-const nav = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/departments-nav", label: "Departments", icon: BookOpen }, // custom handler
-  { to: "/dashboard", label: "Portal", icon: LayoutDashboard },
-];
-
-export const SiteHeader = () => {
+export const DashboardLayout = () => {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
-  const initials = (user?.name || "")
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+  const isEducator = user?.role === "faculty";
+  const isAdmin = user?.role === "admin";
+
+  const mainNav = isAdmin
+    ? [
+      { to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
+      { to: "/dashboard/admin/analytics", label: "Analytics", icon: BarChart3 },
+      { to: "/dashboard/admin/subscriptions", label: "Subscriptions", icon: Package },
+      { to: "/dashboard/admin/users", label: "Users", icon: Users },
+      { to: "/dashboard/admin/approvals", label: "Approvals", icon: ShieldCheck },
+      { to: "/dashboard/admin/payments", label: "Payments", icon: CreditCard },
+      { to: "/dashboard/admin/categories", label: "Categories", icon: Tags },
+      { to: "/dashboard/admin/settings", label: "Platform settings", icon: Settings },
+    ]
+    : [
+      { to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
+      { to: "/dashboard/courses", label: isEducator ? "My Courses" : "Enrolled", icon: BookOpen },
+      ...(isEducator
+        ? [
+          { to: "/dashboard/upload", label: "Upload lecture", icon: Upload },
+          { to: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
+          { to: "/dashboard/content", label: "Content suite", icon: Layers },
+          { to: "/dashboard/paths", label: "Learning Paths", icon: GitBranch },
+          { to: "/dashboard/learners", label: "Learners", icon: UsersRound },
+          { to: "/dashboard/completion", label: "Completion", icon: Award },
+        ]
+        : [
+          { to: "/dashboard/wishlist", label: "Wishlist", icon: Heart },
+          { to: "/dashboard/rewards", label: "Rewards", icon: Award },
+        ]),
+      { to: "/dashboard/reviews", label: "Reviews", icon: Star },
+      { to: "/dashboard/quiz", label: isEducator ? "Quizzes" : "My Quiz", icon: HelpCircle },
+      { to: "/dashboard/orders", label: isEducator ? "Earnings" : "Order History", icon: ShoppingBag },
+    ];
+
+  const secondaryNav = [
+    { to: "/dashboard/notifications", label: "Notifications", icon: Bell },
+    { to: "/dashboard/settings", label: "Settings", icon: Settings },
+  ];
+
+  const handleLogout = () => {
+    signOut();
+    navigate("/");
+  };
+
+  const initials =
+    (user?.name || "U")
+      .split(" ")
+      .map((p) => p[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "U";
+
+  const portalLabel = isAdmin ? "Admin console" : isEducator ? "Educator workspace" : "Student portal";
+  const portalClasses = isAdmin
+    ? "border-destructive/20 bg-destructive/10 text-destructive"
+    : isEducator
+      ? "border-primary/20 bg-primary-soft text-primary"
+      : "border-success/20 bg-success-soft text-success";
+  const portalDot = isAdmin ? "bg-destructive" : isEducator ? "bg-primary" : "bg-success";
 
   return (
-    <header className="sticky top-0 z-40 w-full">
-      {/* Top gov ribbon */}
-      <div className="bg-primary text-primary-foreground">
-        <div className="container flex h-9 items-center justify-between text-[11px] font-medium uppercase tracking-wider">
-          <span className="hidden sm:inline">
-            Government of Telangana · Osmania University
-          </span>
-          <span className="sm:hidden">Govt. of Telangana · OU</span>
-          <span className="hidden md:inline">
-            An Autonomous Institution · Estd. 1929
-          </span>
-        </div>
-      </div>
-
-      <div className="border-b-2 border-primary bg-card/95 backdrop-blur-md">
-        <div className="container flex h-20 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3">
-            <img
-              src={ouLogo}
-              alt="University College of Engineering, Osmania University crest"
-              className="h-14 w-14 object-contain"
-            />
-            <div className="leading-tight">
-              <p className="font-display text-base font-bold text-primary sm:text-lg">
-                University College of Engineering
-              </p>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Osmania University · Hyderabad
-              </p>
+    <div className="min-h-screen bg-secondary/30">
+      <div className="flex">
+        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+          <Link to="/" className="flex h-16 items-center gap-2.5 border-b border-sidebar-border bg-white px-6 text-primary">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl ">
+              <img src={ouLogo} alt="LMS logo" className="h-10 w-10 rounded-sm object-cover" />
             </div>
+            <span className="font-display text-lg font-bold">LMS</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
-            {nav.map((item) => {
-              if (item.label === "Departments") {
-                return (
-                  <button
-                    key={item.to}
-                    className={cn(
-                      "rounded-sm px-4 py-2 font-ui text-sm font-semibold uppercase tracking-wide transition-base text-foreground hover:bg-primary-soft hover:text-primary",
-                    )}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => {
-                      if (!user || user.role !== "student") {
-                        // Not logged in as student: scroll to departments section on Home
-                        if (window.location.pathname !== "/") {
-                          navigate("/", { replace: false });
-                          setTimeout(() => {
-                            const ref = (window as any).__deptSectionRef;
-                            if (ref && ref.current)
-                              ref.current.scrollIntoView({
-                                behavior: "smooth",
-                              });
-                          }, 400);
-                        } else {
-                          const ref = (window as any).__deptSectionRef;
-                          if (ref && ref.current)
-                            ref.current.scrollIntoView({ behavior: "smooth" });
-                        }
-                      } else {
-                        // Student: go to their department details
-                        if (user.department) {
-                          navigate(`/courses/${user.department}`);
-                        } else {
-                          navigate("/courses");
-                        }
-                      }
-                    }}
-                  >
-                    <item.icon className="mr-2 h-4 w-4 inline-block align-text-bottom" />
-                    {item.label}
-                  </button>
-                );
-              }
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === "/"}
-                  className={({ isActive }) =>
-                    cn(
-                      "rounded-sm px-4 py-2 font-ui text-sm font-semibold uppercase tracking-wide transition-base",
-                      isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "text-foreground hover:bg-primary-soft hover:text-primary",
-                    )
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            {user ? (
-              <>
-                <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex gap-1 border-primary/20 hover:bg-primary-soft text-primary">
-                  <Link to="/dashboard">
-                    <LayoutDashboard className="h-4 w-4" />
-                    <span className="hidden sm:inline">Dashboard</span>
-                  </Link>
-                </Button>
-                
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button className="hidden items-center gap-2 rounded-sm border border-border bg-card px-2 py-1.5 text-sm sm:flex hover:bg-accent transition-colors outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
-                        {initials || "U"}
-                      </span>
-                      <span className="hidden font-semibold md:inline">
-                        {user.name.split(" ")[0]}
-                      </span>
-                      <span className="hidden rounded-sm bg-accent/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary md:inline">
-                        {user.role}
-                      </span>
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56 font-ui">
-                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem className="cursor-pointer">
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Edit profile</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer">
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Settings</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer">
-                      <HelpCircle className="mr-2 h-4 w-4" />
-                      <span>Help</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem 
-                      className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive"
-                      onClick={() => {
-                        signOut();
-                        navigate("/");
-                      }}
-                    >
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Sign out</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </>
-            ) : (
-              <>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  asChild
-                  className="hidden sm:inline-flex"
-                >
-                  <Link to="/login">
-                    <LogIn className="h-4 w-4" />
-                    Sign in
-                  </Link>
-                </Button>
-                <Button
-                  size="sm"
-                  asChild
-                  className="bg-primary text-primary-foreground hover:bg-primary-glow"
-                >
-                  <Link to="/signup">Register</Link>
-                </Button>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-    </header>
-  );
-};
-
-export const SiteFooter = () => {
-  return (
-    <footer className="mt-24 border-t-4 border-accent bg-sidebar text-sidebar-foreground">
-      <div className="container py-14">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-3">
-              <img
-                src={ouLogo}
-                alt="OU College of Engineering crest"
-                className="h-14 w-14 object-contain bg-sidebar-foreground/95 rounded-full p-1"
-              />
-              <div>
-                <p className="font-display text-lg font-bold text-sidebar-foreground">
-                  University College of Engineering
-                </p>
-                <p className="text-xs uppercase tracking-wider text-sidebar-foreground/70">
-                  Osmania University, Hyderabad
-                </p>
-              </div>
+          <div className="px-4 pt-4">
+            <div
+              className={cn(
+                "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold",
+                portalClasses,
+              )}
+            >
+              <span className={cn("h-1.5 w-1.5 rounded-full", portalDot)} />
+              {portalLabel}
             </div>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-sidebar-foreground/80">
-              An autonomous institution established in 1929, dedicated to
-              academic excellence in engineering and the sciences. The official
-              learning portal for faculty and students.
-            </p>
-            <p className="mt-4 font-display text-sm italic text-sidebar-primary">
-              "Luceat Lux Vestra" — Let your light shine
-            </p>
           </div>
 
-          <div>
-            <h4 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-sidebar-primary">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5 text-sm text-sidebar-foreground/85">
+          <nav className="flex-1 overflow-y-auto px-4 py-4">
+            <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              {isAdmin ? "Administer" : isEducator ? "Manage" : "Learning"}
+            </p>
+            <ul className="space-y-1">
+              {mainNav.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      cn(
+                        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-base",
+                        isActive
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                          : "text-sidebar-foreground hover:bg-sidebar-accent/50",
+                      )
+                    }
+                  >
+                    <item.icon className="h-4 w-4" />
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mb-3 mt-8 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Account
+            </p>
+            <ul className="space-y-1">
+              {secondaryNav.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) =>
+                      cn(
+                        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-base",
+                        isActive
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                          : "text-sidebar-foreground hover:bg-sidebar-accent/50",
+                      )
+                    }
+                  >
+                    <item.icon className="h-4 w-4" />
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
               <li>
-                <Link to="/courses" className="hover:text-sidebar-primary">
-                  Departments
-                </Link>
-              </li>
-              <li>
-                <Link to="/dashboard" className="hover:text-sidebar-primary">
-                  Student Portal
-                </Link>
-              </li>
-              <li>
-                <Link to="/login" className="hover:text-sidebar-primary">
-                  Faculty Login
-                </Link>
-              </li>
-              <li>
-                <Link to="/signup" className="hover:text-sidebar-primary">
-                  New Registration
-                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-foreground transition-base hover:bg-sidebar-accent/50"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Logout
+                </button>
               </li>
             </ul>
-          </div>
+          </nav>
+        </aside>
 
-          <div>
-            <h4 className="mb-4 font-display text-sm font-bold uppercase tracking-wider text-sidebar-primary">
-              Contact
-            </h4>
-            <ul className="space-y-3 text-sm text-sidebar-foreground/85">
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sidebar-primary" />
-                <span>
-                  UCE, Osmania University Campus, Hyderabad – 500007, Telangana
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-sidebar-primary" />
-                <span>+91 40 2768 2444</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-sidebar-primary" />
-                <span>principal.uce@osmania.ac.in</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <div className="flex min-h-screen flex-1 flex-col">
+          <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-border bg-background/80 px-4 backdrop-blur-xl sm:px-6">
+            <div className="relative hidden max-w-md flex-1 sm:block">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder={isAdmin ? "Search users, courses, transactions..." : "Search courses, lessons, students..."}
+                className="h-10 border-border bg-secondary/60 pl-9"
+              />
+            </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-sidebar-border pt-6 text-xs text-sidebar-foreground/70 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} University College of Engineering,
-            Osmania University. All rights reserved.
-          </p>
-          <p className="uppercase tracking-wider">
-            An Official Academic Portal
-          </p>
+            <div className="flex flex-1 justify-end sm:flex-initial" />
+
+            {isEducator && (
+              <Button variant="hero" size="sm" asChild className="hidden sm:inline-flex">
+                <Link to="/dashboard/upload">
+                  <Upload className="h-4 w-4" />
+                  Upload Course
+                </Link>
+              </Button>
+            )}
+            {isAdmin && (
+              <Button variant="hero" size="sm" asChild className="hidden sm:inline-flex">
+                <Link to="/dashboard/admin/approvals">
+                  <ShieldCheck className="h-4 w-4" />
+                  Review approvals
+                </Link>
+              </Button>
+            )}
+
+            <button className="relative rounded-lg p-2 text-muted-foreground transition-base hover:bg-secondary">
+              <Bell className="h-5 w-5" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-destructive" />
+            </button>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-2.5 py-1.5 outline-none transition-colors hover:bg-accent focus:bg-accent">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary text-xs font-bold text-primary-foreground">
+                  {initials}
+                </div>
+                <div className="hidden text-left sm:block">
+                  <p className="text-xs font-semibold leading-tight">{user?.name ?? "Guest"}</p>
+                  <p className="text-[11px] capitalize text-muted-foreground">{user?.role ?? "—"}</p>
+                </div>
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => navigate("/dashboard/settings")} className="cursor-pointer">
+                  <Settings className="mr-2 h-4 w-4" />
+                  <span>Settings</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => navigate("/dashboard/help")} className="cursor-pointer">
+                  <HelpCircle className="mr-2 h-4 w-4" />
+                  <span>Help</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Logout</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </header>
+
+          <main className="flex-1 p-4 sm:p-6 lg:p-8">
+            <Outlet />
+          </main>
         </div>
       </div>
-    </footer>
+    </div>
   );
 };
