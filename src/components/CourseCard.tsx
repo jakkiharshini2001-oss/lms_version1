@@ -40,7 +40,6 @@ export const CourseCard = ({ course }: { course: Course }) => {
             <Users className="h-3.5 w-3.5" />
             <span className="font-medium text-foreground">{formatStudents(course.students)}</span> students
           </div>
-          <div className="text-base font-bold text-primary">${course.price}.00</div>
         </div>
       </div>
     </Link>

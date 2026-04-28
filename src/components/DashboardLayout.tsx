@@ -1,4 +1,5 @@
 import { NavLink, Link, Outlet, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import {
 
   LayoutDashboard,
@@ -35,6 +36,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAuth } from "@/context/AuthContext";
 import ouLogo from "@/assets/Eng_college_log 1 (2).png";
 
@@ -43,6 +51,16 @@ export const DashboardLayout = () => {
   const navigate = useNavigate();
   const isEducator = user?.role === "faculty";
   const isAdmin = user?.role === "admin";
+  const [semesterFilter, setSemesterFilter] = useState(() => {
+    if (user?.role === "student" && user.year) {
+      if (user.year === 1) return "1st Year";
+      if (user.semester) {
+        const semPart = user.semester % 2 === 1 ? 1 : 2;
+        return `${user.year}-${semPart}`;
+      }
+    }
+    return "All";
+  });
 
   const mainNav = isAdmin
     ? [
@@ -196,8 +214,27 @@ export const DashboardLayout = () => {
               />
             </div>
 
-            <div className="flex flex-1 justify-end sm:flex-initial" />
+            {!isAdmin && !isEducator && (
+              <div className="ml-2 hidden sm:block">
+                <Select value={semesterFilter} onValueChange={setSemesterFilter}>
+                  <SelectTrigger className="w-[140px] h-10 border-border bg-secondary/60">
+                    <SelectValue placeholder="Semester" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="All">All Semesters</SelectItem>
+                    <SelectItem value="1st Year">1st Year</SelectItem>
+                    <SelectItem value="2-1">2-1</SelectItem>
+                    <SelectItem value="2-2">2-2</SelectItem>
+                    <SelectItem value="3-1">3-1</SelectItem>
+                    <SelectItem value="3-2">3-2</SelectItem>
+                    <SelectItem value="4-1">4-1</SelectItem>
+                    <SelectItem value="4-2">4-2</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
 
+            <div className="flex-1" />
             {isEducator && (
               <Button variant="hero" size="sm" asChild className="hidden sm:inline-flex">
                 <Link to="/dashboard/upload">
@@ -252,7 +289,7 @@ export const DashboardLayout = () => {
           </header>
 
           <main className="flex-1 p-4 sm:p-6 lg:p-8">
-            <Outlet />
+            <Outlet context={{ semesterFilter }} />
           </main>
         </div>
       </div>

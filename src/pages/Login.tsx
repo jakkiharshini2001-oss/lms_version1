@@ -33,8 +33,8 @@ const Login = () => {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="flex flex-col px-6 py-10 sm:px-12 lg:px-16">
+    <div className="grid min-h-screen lg:grid-cols-2 lg:h-screen lg:overflow-hidden">
+      <div className="flex flex-col px-6 py-10 sm:px-12 lg:px-16 overflow-y-auto">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl">
             {/* <GraduationCap className="h-5 w-5 text-primary-foreground" /> */}
@@ -44,7 +44,7 @@ const Login = () => {
         </Link>
 
         <div className="mx-auto my-auto w-full max-w-sm">
-          <h1 className="font-display text-3xl font-extrabold">Welcome back</h1>
+          <h1 className="font-display text-3xl font-extrabold whitespace-nowrap">Welcome back</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Sign in with your university email.
           </p>
@@ -56,9 +56,6 @@ const Login = () => {
                 <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input id="email" name="email" type="email" placeholder="you@osmania.ac.in" className="h-11 pl-10" required />
               </div>
-              <p className="text-xs text-muted-foreground">
-                Students: @osmania.ac.in · Faculty/Admin: @uceou.edu
-              </p>
             </div>
 
             <div className="space-y-1.5">
@@ -97,7 +94,7 @@ const Login = () => {
             </p>
           </div>
           <img src={heroImg} alt="Online learning" width={1024} height={832}
-            className="rounded-2xl shadow-elevated animate-float" />
+            className="mt-8 min-h-0 flex-1 rounded-2xl object-contain object-bottom shadow-elevated animate-float" />
         </div>
       </div>
     </div>

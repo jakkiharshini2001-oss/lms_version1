@@ -44,11 +44,11 @@ const FacultySignup = () => {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="flex flex-col px-6 py-10 sm:px-12 lg:px-16">
+    <div className="grid min-h-screen lg:grid-cols-2 lg:h-screen lg:overflow-hidden">
+      <div className="flex flex-col px-6 py-10 sm:px-12 lg:px-16 overflow-y-auto">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary shadow-glow">
-            <img src={ouLogo} alt="LMS logo" className="h-5 w-5 rounded-sm object-cover" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl ">
+            <img src={ouLogo} alt="LMS logo" className="h-10 w-10 rounded-sm object-cover" />
           </div>
           <span className="font-display text-lg font-bold">LMS · Osmania University</span>
         </Link>
@@ -61,7 +61,7 @@ const FacultySignup = () => {
 
           <form className="mt-6 space-y-4" onSubmit={onSubmit}>
             <div className="space-y-1.5">
-              <Label htmlFor="facultyName">Faculty Name</Label>
+              <Label htmlFor="facultyName">Name</Label>
               <div className="relative">
                 <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input id="facultyName" name="facultyName" placeholder="Dr. John Doe" className="h-11 pl-10" required />
@@ -69,7 +69,7 @@ const FacultySignup = () => {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="email">Email (@uceou.edu)</Label>
+              <Label htmlFor="email">Please Enter Your Educational Email</Label>
               <div className="relative">
                 <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input id="email" name="email" type="email" placeholder="you@uceou.edu" className="h-11 pl-10" required />
@@ -135,7 +135,7 @@ const FacultySignup = () => {
             </p>
           </div>
           <img src={heroImg} alt="Teaching dashboard" width={1024} height={832}
-            className="rounded-2xl shadow-elevated animate-float" />
+            className="mt-8 min-h-0 flex-1 rounded-2xl object-contain object-bottom shadow-elevated animate-float" />
         </div>
       </div>
     </div>

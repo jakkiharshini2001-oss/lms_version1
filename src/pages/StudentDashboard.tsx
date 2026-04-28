@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -23,9 +23,14 @@ const stats = [
 ];
 
 const subjects = [
-  { id: "cs301", code: "CS301", name: "Data Structures",      faculty: "Dr. R. Sharma", lectures: 24, progress: 72, next: "Lec 09 · Stacks" },
-  { id: "cs302", code: "CS302", name: "Discrete Mathematics", faculty: "Prof. K. Iyer", lectures: 22, progress: 58, next: "Lec 07 · Graphs" },
-  { id: "cs303", code: "CS303", name: "Digital Logic Design", faculty: "Dr. M. Reddy",  lectures: 20, progress: 41, next: "Lec 06 · K-Maps" },
+  { id: "cs301", code: "CS301", name: "Data Structures",      faculty: "Dr. R. Sharma", lectures: 24, progress: 72, next: "Lec 09 · Stacks", semester: "2-1", department: "CSE" },
+  { id: "cs302", code: "CS302", name: "Discrete Mathematics", faculty: "Prof. K. Iyer", lectures: 22, progress: 58, next: "Lec 07 · Graphs", semester: "2-1", department: "CSE" },
+  { id: "cs303", code: "CS303", name: "Digital Logic Design", faculty: "Dr. M. Reddy",  lectures: 20, progress: 41, next: "Lec 06 · K-Maps", semester: "2-1", department: "CSE" },
+  { id: "cs101", code: "CS101", name: "Programming in C",     faculty: "Prof. A. Kumar", lectures: 30, progress: 100, next: "Completed", semester: "1st Year", department: "CSE" },
+  { id: "cs401", code: "CS401", name: "Machine Learning",     faculty: "Dr. S. Singh",  lectures: 15, progress: 12, next: "Lec 03 · Regression", semester: "4-1", department: "CSE" },
+  { id: "ec301", code: "EC301", name: "Signals & Systems",    faculty: "Dr. V. Menon", lectures: 22, progress: 30, next: "Lec 05 · Fourier", semester: "2-1", department: "ECE" },
+  { id: "ee301", code: "EE301", name: "Electrical Machines",  faculty: "Dr. H. Joshi", lectures: 24, progress: 10, next: "Lec 02 · Transformers", semester: "2-1", department: "EEE" },
+  { id: "me301", code: "ME301", name: "Thermodynamics",       faculty: "Dr. N. Singh", lectures: 20, progress: 45, next: "Lec 10 · Entropy", semester: "2-1", department: "MECH" },
 ];
 
 const upcoming = [
@@ -42,6 +47,15 @@ const announcements = [
 
 const StudentDashboard = () => {
   const { user } = useAuth();
+  const context = useOutletContext<{ semesterFilter?: string }>();
+  const semesterFilter = context?.semesterFilter || "All";
+
+  const filteredSubjects = subjects.filter(s => {
+    const semMatch = semesterFilter === "All" || s.semester === semesterFilter;
+    const deptMatch = user?.department ? s.department === user.department : true;
+    return semMatch && deptMatch;
+  });
+
   return (
     <div className="space-y-8">
       {/* Greeting */}
@@ -88,7 +102,8 @@ const StudentDashboard = () => {
         </div>
 
         <div className="grid gap-3">
-          {subjects.map((c) => (
+          {filteredSubjects.length > 0 ? (
+            filteredSubjects.map((c) => (
             <div
               key={c.id}
               className="card-3d flex flex-col gap-4 rounded-xl border border-border p-4 sm:flex-row sm:items-center"
@@ -112,7 +127,11 @@ const StudentDashboard = () => {
                 </Link>
               </Button>
             </div>
-          ))}
+          ))) : (
+            <div className="py-8 text-center border border-dashed border-border rounded-xl">
+              <p className="text-sm font-medium text-muted-foreground">No subjects found for {semesterFilter}.</p>
+            </div>
+          )}
         </div>
       </div>
 

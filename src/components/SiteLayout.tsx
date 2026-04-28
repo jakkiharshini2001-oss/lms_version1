@@ -28,7 +28,7 @@ import ouLogo from "@/assets/ou-logo.png";
 const nav = [
   { to: "/", label: "Home", icon: Home },
   { to: "/departments-nav", label: "Departments", icon: BookOpen }, // custom handler
-  { to: "/dashboard", label: "Portal", icon: LayoutDashboard },
+  { to: "/signup/faculty", label: "Faculty portal", icon: LayoutDashboard },
 ];
 
 export const SiteHeader = () => {
@@ -120,10 +120,13 @@ export const SiteHeader = () => {
                   </button>
                 );
               }
+              const isFacultyPortal = item.label === "Faculty portal";
+              const destination = isFacultyPortal && user ? "/dashboard" : item.to;
+              
               return (
                 <NavLink
                   key={item.to}
-                  to={item.to}
+                  to={destination}
                   end={item.to === "/"}
                   className={({ isActive }) =>
                     cn(
@@ -269,7 +272,7 @@ export const SiteFooter = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/login" className="hover:text-sidebar-primary">
+                <Link to="/login/faculty" className="hover:text-sidebar-primary">
                   Faculty Login
                 </Link>
               </li>

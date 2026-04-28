@@ -65,8 +65,8 @@ const Signup = () => {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="flex flex-col px-6 py-10 sm:px-12 lg:px-16">
+    <div className="grid min-h-screen lg:grid-cols-2 lg:h-screen lg:overflow-hidden">
+      <div className="flex flex-col px-6 py-10 sm:px-12 lg:px-16 overflow-y-auto">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl">
             <img src={ouLogo} alt="LMS logo" className="h-10 w-10 rounded-sm object-cover" />
@@ -81,7 +81,7 @@ const Signup = () => {
           </p>
 
           <form className="mt-6 space-y-4" onSubmit={onSubmit}>
-            <Field icon={<User className="h-4 w-4" />} label="Student Name" name="studentName" required />
+            <Field icon={<User className="h-4 w-4" />} label="Name" name="studentName" required />
             <Field icon={<Mail className="h-4 w-4" />} label="Please enter your Educational Email id" name="email" type="email" required />
             <Field label="Hall Ticket No." name="hallTicketNo" required />
             <Field label="Course" name="course" placeholder="e.g. B.Tech" />
@@ -152,7 +152,7 @@ const Signup = () => {
             </p>
           </div>
           <img src={heroImg} alt="Learning" width={1024} height={832}
-            className="rounded-2xl shadow-elevated animate-float" />
+            className="mt-8 min-h-0 flex-1 rounded-2xl object-contain object-bottom shadow-elevated animate-float" />
         </div>
       </div>
     </div>

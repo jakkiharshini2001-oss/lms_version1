@@ -31,8 +31,7 @@ export type AuthUser = {
   role: UserRole;
   department?: Department;
   year?: number;
-  // Backwards-compat alias used by older code paths
-  // (some pages reference role === "educator")
+  semester?: number;
 };
 
 export type StudentSignup = {
@@ -103,7 +102,7 @@ const loadProfile = async (sbUser: User): Promise<AuthUser | null> => {
   if (role === "student") {
     const { data } = await supabase
       .from("students")
-      .select("student_name, department, year")
+      .select("student_name, department, year, semester")
       .eq("id", sbUser.id)
       .maybeSingle();
     return {
@@ -113,6 +112,7 @@ const loadProfile = async (sbUser: User): Promise<AuthUser | null> => {
       name: data?.student_name ?? sbUser.email?.split("@")[0] ?? "Student",
       department: data?.department as Department | undefined,
       year: data?.year ?? undefined,
+      semester: data?.semester ?? undefined,
     };
   }
   if (role === "faculty") {
