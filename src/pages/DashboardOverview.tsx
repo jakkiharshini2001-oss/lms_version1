@@ -22,7 +22,6 @@ import { courses } from "@/data/courses";
 import { useAuth } from "@/context/AuthContext";
 
 const stats = [
-  { label: "Total Revenue", value: "$48,290", change: "+12.4%", icon: DollarSign, color: "text-success", bg: "bg-success-soft" },
   { label: "Active Students", value: "8,432", change: "+8.1%", icon: Users, color: "text-primary", bg: "bg-primary-soft" },
   { label: "Course Views", value: "124,591", change: "+24.8%", icon: PlayCircle, color: "text-warning", bg: "bg-warning-soft" },
   { label: "Completion Rate", value: "78.2%", change: "+3.2%", icon: TrendingUp, color: "text-[hsl(340_75%_55%)]", bg: "bg-[hsl(340_85%_96%)]" },
@@ -146,9 +145,7 @@ const DashboardOverview = () => {
         <div className="rounded-2xl border border-border bg-gradient-primary p-6 text-primary-foreground shadow-elevated">
           <Sparkles className="h-6 w-6" />
           <h3 className="mt-4 font-display text-xl font-bold">Upgrade to Educator Pro</h3>
-          <p className="mt-2 text-sm text-primary-foreground/85">
-            Earn 85% revenue, unlock branded certificates and advanced learner analytics.
-          </p>
+
           <Button variant="secondary" size="sm" className="mt-5" asChild>
             <Link to="/pricing">
               See plans <ArrowRight className="h-3.5 w-3.5" />
@@ -182,11 +179,10 @@ const DashboardOverview = () => {
                 <button
                   key={t.id}
                   onClick={() => setSelected(t.id)}
-                  className={`flex items-start gap-3 rounded-xl border-2 p-4 text-left transition-base ${
-                    selected === t.id
+                  className={`flex items-start gap-3 rounded-xl border-2 p-4 text-left transition-base ${selected === t.id
                       ? "border-primary bg-primary-soft/40"
                       : "border-border bg-card hover:border-primary/40"
-                  }`}
+                    }`}
                 >
                   <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${t.color}`}>
                     <t.icon className="h-4.5 w-4.5" />

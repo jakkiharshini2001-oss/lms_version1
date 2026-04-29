@@ -20,6 +20,7 @@ import DashboardRouter from "./pages/DashboardRouter";
 import DashboardCourses from "./pages/DashboardCourses";
 import DashboardPlaceholder from "./pages/DashboardPlaceholder.tsx";
 import UploadCourse from "./pages/UploadCourse.tsx";
+import { FAQ } from "./components/FAQ.tsx";
 import AdminUsers from "./pages/admin/AdminUsers.tsx";
 import AdminApprovals from "./pages/admin/AdminApprovals.tsx";
 import AdminPayments from "./pages/admin/AdminPayments.tsx";
@@ -34,6 +35,7 @@ import TeacherContent from "./pages/instructor/TeacherContent.tsx";
 import StudentRewards from "./pages/student/StudentRewards.tsx";
 import FacultyUpload from "./pages/faculty/FacultyUpload.tsx";
 import FacultyAnalytics from "./pages/faculty/FacultyAnalytics.tsx";
+import Settings from "./pages/Settings.tsx";
 
 const queryClient = new QueryClient();
 
@@ -73,6 +75,7 @@ const App = () => (
               <Route path="/courses" element={<Courses />} />
               <Route path="/courses/:id" element={<CourseDetail />} />
               <Route path="/learn/:id" element={<RequireAuth><Learn /></RequireAuth>} />
+              <Route path="/faq" element={<FAQ />} />
 
               <Route path="/login" element={<Login />} />
               <Route path="/login/faculty" element={<FacultyLogin />} />
@@ -150,7 +153,7 @@ const App = () => (
                 <Route path="quiz" element={<DashboardPlaceholder title="My Quiz" desc="Quizzes you've created and taken." />} />
                 <Route path="orders" element={<DashboardPlaceholder title="Order History" desc="All your purchases and earnings." />} />
                 <Route path="notifications" element={<DashboardPlaceholder title="Notifications" desc="Your recent alerts and updates." />} />
-                <Route path="settings" element={<DashboardPlaceholder title="Settings" desc="Manage your account preferences." />} />
+                <Route path="settings" element={<Settings />} />
 
                 {/* Admin routes */}
                 <Route path="admin/analytics" element={<RequireAdmin><AdminAnalytics /></RequireAdmin>} />

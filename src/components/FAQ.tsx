@@ -4,8 +4,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
-import { HelpCircle } from "lucide-react";
+import { HelpCircle, ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const faqs = [
   {
@@ -35,9 +37,23 @@ const faqs = [
 ];
 
 export const FAQ = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="bg-secondary/40 py-20">
       <div className="container">
+        <div className="mb-8 flex justify-center">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate(-1)}
+            className="gap-2"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back
+          </Button>
+        </div>
+
         <Reveal className="mx-auto mb-12 max-w-2xl text-center">
           <span className="mb-3 inline-flex items-center gap-1.5 rounded-md bg-primary-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
             <HelpCircle className="h-3.5 w-3.5" />

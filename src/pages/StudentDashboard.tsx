@@ -30,7 +30,7 @@ const subjects = [
   { id: "cs401", code: "CS401", name: "Machine Learning",     faculty: "Dr. S. Singh",  lectures: 15, progress: 12, next: "Lec 03 · Regression", semester: "4-1", department: "CSE" },
   { id: "ec301", code: "EC301", name: "Signals & Systems",    faculty: "Dr. V. Menon", lectures: 22, progress: 30, next: "Lec 05 · Fourier", semester: "2-1", department: "ECE" },
   { id: "ee301", code: "EE301", name: "Electrical Machines",  faculty: "Dr. H. Joshi", lectures: 24, progress: 10, next: "Lec 02 · Transformers", semester: "2-1", department: "EEE" },
-  { id: "me301", code: "ME301", name: "Thermodynamics",       faculty: "Dr. N. Singh", lectures: 20, progress: 45, next: "Lec 10 · Entropy", semester: "2-1", department: "MECH" },
+  { id: "me301", code: "ME301", name: "Surface Hardening Processes",       faculty: "Dr. N. Singh", lectures: 20, progress: 45, next: "Lec 10 · Entropy", semester: "2-1", department: "MECH" },
 ];
 
 const upcoming = [

@@ -16,6 +16,8 @@ const lessons = [
   { id: "l8", title: "Shipping & deploying", duration: "15 min" },
 ];
 
+const VIDEO_EMBED_URL = "https://drive.google.com/file/d/1OfqisIrun0kKJNNmy5Gve-pAqUOejHxj/preview";
+
 const Learn = () => {
   const { user } = useAuth();
   const { id } = useParams();
@@ -27,6 +29,7 @@ const Learn = () => {
   const course = courses.find((c) => c.id === id) ?? courses[0];
   const current = lessons.find((l) => l.id === active) ?? lessons[0];
   const progress = Math.round((completed.length / lessons.length) * 100);
+  const embeddedSrc = VIDEO_EMBED_URL;
 
   const toggleComplete = () => {
     setCompleted((c) => (c.includes(active) ? c.filter((x) => x !== active) : [...c, active]));
@@ -46,14 +49,23 @@ const Learn = () => {
             <p className="text-xs text-muted-foreground">{course.instructor}</p>
           </div>
         </div>
+
         <div className="flex items-center gap-3">
           <div className="hidden items-center gap-2 sm:flex">
             <div className="h-1.5 w-32 overflow-hidden rounded-full bg-secondary">
-              <div className="h-full rounded-full bg-gradient-primary transition-all" style={{ width: `${progress}%` }} />
+              <div
+                className="h-full rounded-full bg-gradient-primary transition-all"
+                style={{ width: `${progress}%` }}
+              />
             </div>
             <span className="text-xs font-semibold">{progress}%</span>
           </div>
-          <Button variant={completed.includes(active) ? "outline" : "hero"} size="sm" onClick={toggleComplete}>
+
+          <Button
+            variant={completed.includes(active) ? "outline" : "hero"}
+            size="sm"
+            onClick={toggleComplete}
+          >
             <CheckCircle2 className="h-4 w-4" />
             {completed.includes(active) ? "Completed" : "Mark complete"}
           </Button>
@@ -62,22 +74,30 @@ const Learn = () => {
 
       <div className="grid lg:grid-cols-[1fr_340px]">
         <main className="p-4 sm:p-6 lg:p-8">
+          
           {/* Player */}
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-foreground shadow-elevated">
-            <img src={course.image} alt={current.title} className="h-full w-full object-cover opacity-50" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <button className="flex h-16 w-16 items-center justify-center rounded-full bg-card/95 text-primary shadow-elevated transition-base hover:scale-105">
-                <PlayCircle className="h-10 w-10" />
-              </button>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-foreground/90 to-transparent p-4 text-background">
-              <div className="h-1 flex-1 overflow-hidden rounded-full bg-background/30">
-                <div className="h-full w-1/3 rounded-full bg-background" />
-              </div>
-              <span className="text-xs font-semibold">02:14 / {current.duration}</span>
-            </div>
+            {embeddedSrc ? (
+              <iframe
+                src={embeddedSrc}
+                title={current.title}
+                className="h-full w-full"
+                allow="autoplay; fullscreen; encrypted-media"
+                allowFullScreen
+              />
+            ) : (
+              <>
+                <img src={course.image} alt={current.title} className="h-full w-full object-cover opacity-50" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <button className="flex h-16 w-16 items-center justify-center rounded-full bg-card/95 text-primary shadow-elevated hover:scale-105">
+                    <PlayCircle className="h-10 w-10" />
+                  </button>
+                </div>
+              </>
+            )}
           </div>
 
+          {/* Lesson Info */}
           <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -86,6 +106,7 @@ const Learn = () => {
                 </p>
                 <h1 className="mt-1 font-display text-2xl font-bold">{current.title}</h1>
               </div>
+
               <div className="flex gap-2">
                 <Button variant="outline" size="sm">
                   <FileText className="h-4 w-4" /> Materials
@@ -95,13 +116,15 @@ const Learn = () => {
                 </Button>
               </div>
             </div>
+
             <p className="mt-4 text-sm text-muted-foreground">
-              In this lesson, you'll explore the foundations behind {course.title}. Watch the video, take
-              the quiz at the end, and download the resources to reinforce what you've learned.
+              In this lesson, you'll explore the foundations behind {course.title}. Watch the video,
+              take the quiz at the end, and download the resources to reinforce what you've learned.
             </p>
           </div>
         </main>
 
+        {/* Sidebar */}
         <aside className="border-t border-border bg-card lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:border-l lg:border-t-0">
           <div className="border-b border-border p-4">
             <p className="font-display text-sm font-bold">Course content</p>
@@ -109,20 +132,22 @@ const Learn = () => {
               {completed.length} / {lessons.length} lessons completed
             </p>
           </div>
+
           <ul className="divide-y divide-border">
             {lessons.map((l, i) => {
               const isActive = l.id === active;
               const isDone = completed.includes(l.id);
+
               return (
                 <li key={l.id}>
                   <button
                     onClick={() => setActive(l.id)}
-                    className={`flex w-full items-start gap-3 px-4 py-3.5 text-left text-sm transition-base ${
+                    className={`flex w-full items-start gap-3 px-4 py-3.5 text-left text-sm ${
                       isActive ? "bg-primary-soft" : "hover:bg-secondary/60"
                     }`}
                   >
                     <span
-                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                      className={`mt-0.5 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
                         isDone
                           ? "bg-success text-primary-foreground"
                           : isActive
@@ -132,12 +157,12 @@ const Learn = () => {
                     >
                       {isDone ? <CheckCircle2 className="h-3.5 w-3.5" /> : i + 1}
                     </span>
+
                     <div className="min-w-0 flex-1">
-                      <p className={`line-clamp-1 ${isActive ? "font-bold text-primary" : "font-medium"}`}>
+                      <p className={`${isActive ? "font-bold text-primary" : "font-medium"}`}>
                         {l.title}
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted-foreground">
-                        {i > 5 && !user && <Lock className="h-3 w-3" />}
+                      <p className="mt-0.5 text-[11px] text-muted-foreground">
                         {l.duration}
                       </p>
                     </div>

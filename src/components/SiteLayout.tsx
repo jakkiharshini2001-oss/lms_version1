@@ -25,9 +25,16 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import ouLogo from "@/assets/ou-logo.png";
 
-const nav = [
+const baseNav = [
   { to: "/", label: "Home", icon: Home },
-  { to: "/departments-nav", label: "Departments", icon: BookOpen }, // custom handler
+  { to: "/", label: "Departments", icon: BookOpen },
+];
+
+const studentNav = [
+  { to: "/faq", label: "FAQ", icon: HelpCircle },
+];
+
+const guestNav = [
   { to: "/signup/faculty", label: "Faculty portal", icon: LayoutDashboard },
 ];
 
@@ -40,6 +47,22 @@ export const SiteHeader = () => {
     .slice(0, 2)
     .join("")
     .toUpperCase();
+
+  const scrollToDepartments = () => {
+    if (window.location.pathname !== "/") {
+      navigate("/");
+      // Wait for navigation + render, then scroll
+      setTimeout(() => {
+        document
+          .getElementById("departments")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 400);
+    } else {
+      document
+        .getElementById("departments")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full">
@@ -75,11 +98,15 @@ export const SiteHeader = () => {
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
-            {nav.map((item) => {
+            {(
+              user?.role === "student"
+                ? [...baseNav, ...studentNav]
+                : [...baseNav, ...guestNav]
+            ).map((item) => {
               if (item.label === "Departments") {
                 return (
                   <button
-                    key={item.to}
+                    key={item.label}
                     className={cn(
                       "rounded-sm px-4 py-2 font-ui text-sm font-semibold uppercase tracking-wide transition-base text-foreground hover:bg-primary-soft hover:text-primary",
                     )}
@@ -89,30 +116,7 @@ export const SiteHeader = () => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      if (!user || user.role !== "student") {
-                        // Not logged in as student: scroll to departments section on Home
-                        if (window.location.pathname !== "/") {
-                          navigate("/", { replace: false });
-                          setTimeout(() => {
-                            const ref = (window as any).__deptSectionRef;
-                            if (ref && ref.current)
-                              ref.current.scrollIntoView({
-                                behavior: "smooth",
-                              });
-                          }, 400);
-                        } else {
-                          const ref = (window as any).__deptSectionRef;
-                          if (ref && ref.current)
-                            ref.current.scrollIntoView({ behavior: "smooth" });
-                        }
-                      } else {
-                        // Student: go to their department details
-                        if (user.department) {
-                          navigate(`/courses/${user.department}`);
-                        } else {
-                          navigate("/courses");
-                        }
-                      }
+                      scrollToDepartments();
                     }}
                   >
                     <item.icon className="mr-2 h-4 w-4 inline-block align-text-bottom" />
@@ -120,9 +124,11 @@ export const SiteHeader = () => {
                   </button>
                 );
               }
+
               const isFacultyPortal = item.label === "Faculty portal";
-              const destination = isFacultyPortal && user ? "/dashboard" : item.to;
-              
+              const destination =
+                isFacultyPortal && user ? "/dashboard" : item.to;
+
               return (
                 <NavLink
                   key={item.to}
@@ -146,7 +152,12 @@ export const SiteHeader = () => {
           <div className="flex items-center gap-2">
             {user ? (
               <>
-                <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex gap-1 border-primary/20 hover:bg-primary-soft text-primary">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="hidden sm:inline-flex gap-1 border-primary/20 hover:bg-primary-soft text-primary"
+                >
                   <Link to="/dashboard">
                     <LayoutDashboard className="h-4 w-4" />
                     <span className="hidden sm:inline">Dashboard</span>
@@ -272,7 +283,10 @@ export const SiteFooter = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/login/faculty" className="hover:text-sidebar-primary">
+                <Link
+                  to="/login/faculty"
+                  className="hover:text-sidebar-primary"
+                >
                   Faculty Login
                 </Link>
               </li>
@@ -312,9 +326,7 @@ export const SiteFooter = () => {
             © {new Date().getFullYear()} University College of Engineering,
             Osmania University. All rights reserved.
           </p>
-          <p className="uppercase tracking-wider">
-            An Official Academic Portal
-          </p>
+          <p className="uppercase tracking-wider">An Official Academic Portal</p>
         </div>
       </div>
     </footer>

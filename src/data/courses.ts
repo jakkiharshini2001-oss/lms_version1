@@ -132,6 +132,20 @@ export const courses: Course[] = [
     lessons: 38,
     level: "Intermediate",
   },
+  {
+    id: "surface-hardening",
+    title: "Surface Hardening Process",
+    category: "Development",
+    categoryColor: "indigo",
+    image: course4,
+    rating: 4.7,
+    students: 12875,
+    price: 0,
+    instructor: "Prof. K. Ramesh",
+    duration: "3h 45m",
+    lessons: 8,
+    level: "Intermediate",
+  },
 ];
 
 export const categoryStyles: Record<Course["categoryColor"], string> = {

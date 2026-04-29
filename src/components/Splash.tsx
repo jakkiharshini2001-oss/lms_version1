@@ -12,7 +12,7 @@ export const Splash = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (!show) return;
-    const fade = setTimeout(() => setFadeOut(true), 8000);
+    const fade = setTimeout(() => setFadeOut(true), 5000);
     const done = setTimeout(() => {
       sessionStorage.setItem(SESSION_KEY, "1");
       setShow(false);
@@ -28,9 +28,8 @@ export const Splash = ({ children }: { children: React.ReactNode }) => {
       {children}
       {show && (
         <div
-          className={`fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-primary via-primary to-primary-glow transition-opacity duration-500 ${
-            fadeOut ? "opacity-0" : "opacity-100"
-          }`}
+          className={`fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-primary via-primary to-primary-glow transition-opacity duration-500 ${fadeOut ? "opacity-0" : "opacity-100"
+            }`}
           aria-hidden={fadeOut}
         >
           {/* decorative rings */}

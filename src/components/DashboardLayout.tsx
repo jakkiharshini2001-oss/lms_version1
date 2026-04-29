@@ -235,14 +235,7 @@ export const DashboardLayout = () => {
             )}
 
             <div className="flex-1" />
-            {isEducator && (
-              <Button variant="hero" size="sm" asChild className="hidden sm:inline-flex">
-                <Link to="/dashboard/upload">
-                  <Upload className="h-4 w-4" />
-                  Upload Course
-                </Link>
-              </Button>
-            )}
+
             {isAdmin && (
               <Button variant="hero" size="sm" asChild className="hidden sm:inline-flex">
                 <Link to="/dashboard/admin/approvals">

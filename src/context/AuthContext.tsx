@@ -61,6 +61,7 @@ type AuthContextValue = {
   signUpStudent: (data: StudentSignup) => Promise<void>;
   signUpFaculty: (data: FacultySignup) => Promise<void>;
   signOut: () => Promise<void>;
+  refreshProfile: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -178,7 +179,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(false);
       throw error;
     }
-    if (data.user) setUser(await loadProfile(data.user));
+    const authUser = data.user ?? data.session?.user;
+    if (authUser) setUser(await loadProfile(authUser));
     setLoading(false);
   };
 
@@ -193,7 +195,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       options: { emailRedirectTo: redirectUrl },
     });
     if (error) throw error;
-    const uid = data.user?.id;
+    const authUser = data.user ?? data.session?.user;
+    const uid = authUser?.id;
     if (!uid) throw new Error("Signup failed");
 
     const { error: pErr } = await supabase.from("students").insert({
@@ -212,7 +215,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       .from("user_roles")
       .insert({ user_id: uid, role: "student" });
     if (rErr) throw rErr;
-    setUser(await loadProfile(data.user));
+    if (authUser) setUser(await loadProfile(authUser));
   };
 
   const signUpFaculty = async (d: FacultySignup) => {
@@ -226,7 +229,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       options: { emailRedirectTo: redirectUrl },
     });
     if (error) throw error;
-    const uid = data.user?.id;
+    const authUser = data.user ?? data.session?.user;
+    const uid = authUser?.id;
     if (!uid) throw new Error("Signup failed");
 
     const { error: pErr } = await supabase.from("faculty").insert({
@@ -242,7 +246,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       .from("user_roles")
       .insert({ user_id: uid, role: "faculty" });
     if (rErr) throw rErr;
-    setUser(await loadProfile(data.user));
+    if (authUser) setUser(await loadProfile(authUser));
   };
 
   const signOut = async () => {
@@ -251,9 +255,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setSession(null);
   };
 
+  const refreshProfile = async () => {
+    if (session?.user) {
+      const profile = await loadProfile(session.user);
+      setUser(profile);
+    }
+  };
+
   return (
     <AuthContext.Provider
-      value={{ user, session, loading, signInWithEmail, signUpStudent, signUpFaculty, signOut }}
+      value={{ user, session, loading, signInWithEmail, signUpStudent, signUpFaculty, signOut, refreshProfile }}
     >
       {children}
     </AuthContext.Provider>

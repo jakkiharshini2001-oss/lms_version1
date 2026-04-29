@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
+import { courses } from "@/data/courses";
 
 type Resource = { type: "video" | "note" | "pdf" | "assignment"; title: string; meta: string; done?: boolean };
 type Unit = { title: string; resources: Resource[] };
@@ -28,6 +29,19 @@ const subjectFallback = {
   description:
     "Foundational subject covering arrays, linked lists, stacks, queues, trees, graphs, hashing and complexity analysis with hands-on programming assignments.",
   progress: 62,
+};
+
+const subjectMap: Record<string, typeof subjectFallback> = {
+  "surface-hardening": {
+    code: "MECH-401",
+    name: "Surface Hardening Process",
+    dept: "MECH",
+    semester: "Sem 6",
+    faculty: "Prof. K. Ramesh",
+    description:
+      "A focused mechanical engineering module on modern surface hardening methods, why they matter, and how to apply them safely in industrial components.",
+    progress: 28,
+  },
 };
 
 const units: Unit[] = [
@@ -80,7 +94,7 @@ const RES_META: Record<Resource["type"], { icon: React.ElementType; label: strin
 const CourseDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const subject = subjectFallback; // demo data; later: lookup by id
+  const subject = (id && subjectMap[id]) ?? subjectFallback;
 
   const totals = units.reduce(
     (acc, u) => {
@@ -99,12 +113,12 @@ const CourseDetail = () => {
       {/* Subject hero */}
       <section className="border-b border-border bg-gradient-soft">
         <div className="container py-12">
-          <button
-            onClick={() => navigate(-1)}
+          <Link
+            to="/dashboard"
             className="mb-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-primary"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> All subjects
-          </button>
+          </Link>
 
           <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
             <Reveal>
@@ -141,8 +155,10 @@ const CourseDetail = () => {
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary">
                   <div className="h-full rounded-full bg-gradient-primary transition-all" style={{ width: `${subject.progress}%` }} />
                 </div>
-                <Button className="mt-5 w-full rounded-xl bg-primary text-primary-foreground shadow-glow hover:bg-primary-glow">
-                  <PlayCircle className="h-4 w-4" /> Resume next lecture
+                <Button asChild className="mt-5 w-full rounded-xl bg-primary text-primary-foreground shadow-glow hover:bg-primary-glow">
+                  <Link to={`/learn/${id ?? ""}`}>
+                    <PlayCircle className="h-4 w-4" /> Resume next lecture
+                  </Link>
                 </Button>
                 <Button variant="outline" className="mt-2 w-full rounded-xl">
                   <Download className="h-4 w-4" /> Download all material
